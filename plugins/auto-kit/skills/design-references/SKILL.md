@@ -65,6 +65,10 @@ Script faces only for one or two words (a logo line, a headline accent), never f
 | Real app screen references | Mobbin (free browsing; the MCP needs a paid key) | study patterns, don't clone screens |
 | Open-source animated UI components (copy-paste, React + Tailwind) | Magic UI (magicui.design, MIT), Animate UI (animate-ui.com, MIT), Motion Primitives (motion-primitives.com, MIT), Aceternity UI (ui.aceternity.com, free components), shadcn/ui (ui.shadcn.com, MIT) | pick ONE library per project; copy only the components the design needs and restyle them to the picked direction |
 | Reference image → code | `image-to-code` skill | build a section from a generated or provided reference image |
+| More animated React components | Animata (animata.design, source github.com/codse/animata, MIT, 157+ components), Snapblocks (animated sections with ready prompts for coding agents) | same rule: one library per project, copy and restyle |
+| Scroll-driven site references and prompts | Scrolltide (cinematic landing pages, 3D scenes, shader backgrounds with Claude/Cursor prompts) | use for the scroll concept and structure, then write the code for the picked direction |
+| Cursor-reactive shaders, light and pixel effects | Scroll Shaders (as code or as video asset) | one effect per page, hero or background only; video asset if performance is tight |
+| Audio interface parts (mixer, faders, meters, volume) | audiocn on 21st.dev (21st.dev/@audiocn, check each component's license: most MIT, some none) | for music apps and players; restyle to the picked direction |
 
 Every JS animation library adds weight: budget roughly 150 KB of JS for animation in total and check typography and spacing first — motion doesn't fix a weak layout.
 
