@@ -1,6 +1,6 @@
 ---
 name: project-pipeline
-description: Step-by-step build pipeline for any new project. Use at the start of every new project, when the user says "new project", "start project", "/project-pipeline", or asks to build a website, landing page, dashboard, web app, game page, 3D scene, motion video, script, bot or tool from scratch. Classifies the project as WEB, 3D, VIDEO and/or CODE, always runs the quality, test and process skills for that type, and offers the look-defining design skills as distinct style directions for the user to pick — so no single skill makes every project look the same. Orchestrates superpowers, ui-ux-pro-max, diagram-design, design-taste-frontend, impeccable, hallmark, DESIGN.md, GSAP, Emil Kowalski's motion skills, apple-design, playwright-cli, break-ui, web-design-guidelines, web-security-checklist, humanizer, img2threejs, the motion graphics skill and Remotion.
+description: Step-by-step build pipeline for any new project. Use at the start of every new project, when the user says "new project", "start project", "/project-pipeline", or asks to build a website, landing page, dashboard, web app, game page, 3D scene, motion video, script, bot or tool from scratch. Classifies the project as WEB, 3D, VIDEO and/or CODE, always runs the quality, test and process skills for that type, and offers the look-defining design skills as distinct style directions for the user to pick — so no single skill makes every project look the same. Orchestrates superpowers, ui-ux-pro-max, diagram-design, design-taste-frontend, impeccable, hallmark, DESIGN.md, GSAP, Emil Kowalski's motion skills, apple-design, playwright-cli, break-ui, web-design-guidelines, web-security-checklist, humanizer, img2threejs, the motion graphics skill and Remotion. Also routes to engineering process skills (Matt Pocock, Addy Osmani, karpathy-guidelines) and marketing skills when the project calls for them.
 ---
 
 # Project Pipeline
@@ -26,7 +26,7 @@ Read the user's request and any existing files. Classify the project as one or m
 
 A project can have several types (e.g. WEB + CODE for a web app with a separate API). The bundle is then the union.
 
-For anything bigger than a single static page with a complete brief: before posting the plan, run superpowers `brainstorming` (keep it short — a few targeted questions, not an interview).
+For anything bigger than a single static page with a complete brief: before posting the plan, run superpowers `brainstorming` (keep it short — a few targeted questions, not an interview). A vague brief gets `interview-me`, a raw idea `idea-refine`, a request to stress-test a plan `grilling`, missing facts `research`; a big feature without a spec gets `spec-driven-development`, and an explicit quality bar `constraint-driven-development`. Manual flow skills (`grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `ask-matt`, `using-agent-skills`) are only for the user to start. Marketing projects start with `product-marketing` (see the table).
 
 Then post the plan in this shape and wait for "ok" (or changes) before building:
 
@@ -79,9 +79,11 @@ All later UI work must follow DESIGN.md. DESIGN.md wins over any skill's default
 If the user provides reference images or mockups, or wants a visual-first build, follow `image-to-code` section by section. 
 WEB: Follow `design-taste-frontend` and `impeccable` for craft — hierarchy, spacing, typography quality, avoiding generic AI output — inside the picked direction and DESIGN.md, not instead of them. Use realistic copy, never lorem ipsum. Default stack: single index.html with vanilla JS for small things; Vite + React only when the project needs state across many views or the user asks for it. Charts: BKlit UI if it fits, Recharts as fallback.
 
-Also load `emil-design-eng` for component-level polish (states, details, feel). When a library choice comes up (toasts, OTP, command menu, drag and drop, virtualization …), suggest the user runs `/auto-kit:pick-ui-library` (it only starts on explicit invocation). Run every piece of visible copy through `humanizer` before it ships.
+Also load `emil-design-eng` for component-level polish (states, details, feel). When a library choice comes up (toasts, OTP, command menu, drag and drop, virtualization …), suggest the user runs `/auto-kit:pick-ui-library` (it only starts on explicit invocation). If the project uses shadcn/ui, tell the user they can connect the shadcn MCP so Claude reads the real component registry: `npx shadcn@latest mcp init --client claude` (a hint only, the user runs it in the project folder). Run every piece of visible copy through `humanizer` before it ships. `karpathy-guidelines` applies to every code change: think first, keep it simple, touch only what was asked, define a check.
 
 WEB and CODE: for app logic (state, data handling, calculations, game rules — not pure layout), follow superpowers `test-driven-development`. On any bug, test failure or unexpected behavior, switch to `systematic-debugging` before proposing a fix. If the project has more than one component (frontend + API, bot + database …), draw the architecture with `diagram-design` before building and keep it in the README.
+
+Further build skills, each only when its table condition is true: `incremental-implementation` (thin slices), `source-driven-development` (official docs), `api-and-interface-design` and `codebase-design` (interfaces and modules), `domain-modeling` (GLOSSARY.md, ADRs), `frontend-ui-engineering` (component craft inside DESIGN.md), `observability-and-instrumentation`, `prototype`, `wizard` (steps only the user can do), plus the manual `implement`, `implement-spec` and `improve-codebase-architecture`. Conversion pages also use the marketing page-copy skills (`copywriting`, `cro`, `signup`, `pricing` …), always followed by `humanizer`.
 
 ## Phase 4 — Motion (WEB)
 
@@ -98,12 +100,13 @@ Use `playwright-cli`:
 6. Run `web-design-guidelines` over the UI files and fix the findings.
 7. Run `web-security-checklist` and fix every FAIL. A static page only needs its sections 1, 6 and 8 — that is the checklist's own rule, not a reason to skip it.
 8. If the user asks for a full security review or audit, or the project has auth, payments or multi-user data: run `security-audit` (guidance mode for focused checks, full audit mode only when explicitly asked) on top of the checklist.
+9. If the table says so, also run `security-and-hardening` (user input, auth, secrets), `accessibility-engineering` (WCAG audit), `browser-testing-with-devtools` (only with Chrome DevTools MCP) and `performance-optimization`; for SEO or tracking requirements the marketing SEO and measurement skills.
 
 ## Phase 6 — Polish (WEB, CODE)
 
 WEB: Run impeccable's audit/polish pass and `hallmark audit` (its anti-pattern check, not its themes) over the finished UI and fix what they find — as long as the fix stays inside DESIGN.md. Run `find-animation-opportunities` and apply only clear wins that match the motion level. `review-animations` can only be started by the user — tell them to run `/auto-kit:review-animations` for a strict motion review.
 
-WEB and CODE: get a structured review with superpowers `requesting-code-review` and fix what it finds. Then report a short before/after list.
+WEB and CODE: get a structured review with superpowers `requesting-code-review` and fix what it finds. Then report a short before/after list. Optional on top, only if the table condition holds: `code-review-and-quality`, `code-review` (review since a commit against a spec), `doubt-driven-development`, `code-simplification`, `documentation-and-adrs`, and for the end `shipping-and-launch`, `ci-cd-and-automation`, `git-workflow-and-versioning` (only if the project uses git), `pr`. Manual: `retro`, `handoff`, `triage`.
 
 ## Phase 7 — 3D asset (3D)
 
@@ -114,6 +117,7 @@ If a reference image exists in the project, use `/img2threejs` to rebuild it as 
 - Format and skill choice first → load `video-pipeline`: it picks the format (explainer, 3D explainer, data, map, breakdown, cartoon, story series, edits) and the skills for it, then hands back here.
 - Cutting, reframing, captions, audio mix and compression → `ffmpeg-media`.
 - Prompts for AI video generators instead of code-rendered video → `ai-video-prompts`.
+- Social, ad or marketing content around the video (hooks, captions, posting plan) → the marketing content and social skills (`social`, `video`, `ad-creative`).
 - Sound effects — sourcing (local folder, earshot/real-sfx if installed, Openverse), choosing and placing on exact frames → `sound-effects`.
 - The video's visual style (glass, pixel, paper-cut, CGI, isometric, physics, HUD and more, each with its render tech) → pick from `motion-styles` when offering the style directions.
 - Remotion build quality (eased springs, staggered entrances, grade/grain/vignette stack, render-and-look loop) → `remotion-motion-graphics`; curves, springs and timing for every move → `motion-easing`.
@@ -159,6 +163,7 @@ One row per skill. "Bundles" = project types the skill is relevant for. "Mode": 
 | impeccable | 3, 6 | WEB, 3D | always, inside DESIGN.md |
 | emil-design-eng | 3 | WEB, 3D | always |
 | pick-ui-library | 3 | WEB, 3D | if a library choice comes up — tell the user (manual only) |
+| shadcn MCP (hint only) | 3 | WEB | if the project uses shadcn/ui — tell the user the setup command, never run it |
 | test-driven-development (superpowers) | 3 | WEB, 3D, CODE | if there is app logic |
 | systematic-debugging (superpowers) | any | WEB, 3D, VIDEO, CODE | if a bug occurs |
 | diagram-design | 3 / docs | WEB, 3D, CODE | if more than one component, or a diagram is wanted on the page or in the README |
@@ -195,6 +200,63 @@ One row per skill. "Bundles" = project types the skill is relevant for. "Mode": 
 | motion-easing | 4, 8 | WEB, 3D, VIDEO | always |
 | motion graphics skill (Miftahul) | 8 | VIDEO | always |
 | Remotion best practices | 8 | VIDEO | if the video is rendered with Remotion |
+| karpathy-guidelines | 3 | WEB, 3D, CODE | always (think first, keep it simple, change only what was asked, define a check) |
+| grilling | 0 | WEB, 3D, VIDEO, CODE | if the user wants a plan or idea stress-tested (otherwise brainstorming is enough) |
+| grill-me — manual version of grilling | 0 | WEB, 3D, VIDEO, CODE | manual only — `/auto-kit:grill-me` |
+| grill-with-docs | 0 | CODE, WEB | manual only — `/auto-kit:grill-with-docs` (plan interview that also writes GLOSSARY.md and ADRs) |
+| interview-me | 0 | WEB, 3D, VIDEO, CODE | if the brief is vague and brainstorming's questions are not enough |
+| idea-refine | 0 | WEB, 3D, VIDEO, CODE | if the input is a raw idea, not yet a brief |
+| research | 0 | WEB, 3D, VIDEO, CODE | if facts must be gathered from primary sources and saved as a Markdown file |
+| spec-driven-development | 0 | WEB, CODE | if the feature is big and no spec exists |
+| to-spec | 0 | WEB, CODE | manual only — `/auto-kit:to-spec` (conversation → spec on the issue tracker) |
+| to-tickets | 0 | WEB, CODE | manual only — `/auto-kit:to-tickets` (spec → tickets with blocking edges) |
+| planning-and-task-breakdown | 0 | WEB, 3D, CODE | if a spec exists and tasks must be ordered, and writing-plans is not used |
+| wayfinder | 0 | WEB, 3D, VIDEO, CODE | manual only — `/auto-kit:wayfinder` (work bigger than one session) |
+| constraint-driven-development | 0 | WEB, CODE | if the user wants a written quality bar (CONSTRAINTS.md) or the agent keeps weakening checks |
+| setup-matt-pocock-skills | 0 | CODE, WEB | manual only — run once per repo before to-spec, to-tickets, implement or triage |
+| ask-matt | any | CODE, WEB | manual only — `/auto-kit:ask-matt` (router over Matt Pocock's flow skills) |
+| using-agent-skills | any | CODE, WEB | manual only — `/auto-kit:using-agent-skills` (router over Addy Osmani's lifecycle skills) |
+| prototype | 0, 3 | WEB, 3D, CODE | if a throwaway prototype can answer a design or logic question |
+| incremental-implementation | 3 | WEB, 3D, CODE | if a change touches several files — thin, verifiable slices |
+| implement / implement-spec | 3 | WEB, CODE | manual only — `/auto-kit:implement`, `/auto-kit:implement-spec` |
+| source-driven-development | 3 | WEB, 3D, CODE | if the framework or API version matters — check against official docs |
+| api-and-interface-design | 3 | WEB, CODE | if the project has an API or public module interface |
+| codebase-design | 3 | WEB, CODE | if module interfaces are designed or code should be easier to test and navigate |
+| domain-modeling | 3 | CODE, WEB | if the project needs a GLOSSARY.md or ADRs |
+| frontend-ui-engineering | 3 | WEB, 3D | if a component-level engineering reference is wanted (accessible, responsive, no AI look) — inside DESIGN.md |
+| context-engineering | any | WEB, 3D, VIDEO, CODE | if output quality drops or a session starts on a big codebase |
+| writing-for-agents | any | WEB, 3D, VIDEO, CODE | if a skill, AGENTS.md or CLAUDE.md is created or edited |
+| wizard | any | WEB, CODE | if a human must do steps the agent can't (credentials, dashboards) — generates a guided bash wizard |
+| browser-testing-with-devtools | 5 | WEB, 3D | if Chrome DevTools MCP is connected (playwright-cli stays the default) |
+| accessibility-engineering | 5 | WEB, 3D | if a WCAG audit or accessibility fix is asked for |
+| security-and-hardening | 5 | WEB, 3D, CODE | if the project handles user input, auth or secrets — on top of web-security-checklist |
+| performance-optimization | 5, 6 | WEB, 3D, CODE | if there is a performance requirement or the result is slow |
+| observability-and-instrumentation | 3 | WEB, CODE | if the project runs in production and needs logs, metrics or tracing |
+| code-review-and-quality | 6 | WEB, 3D, CODE | if a multi-axis review before merge is wanted, on top of requesting-code-review |
+| code-review | 6 | WEB, 3D, CODE | if the user asks to review changes since a commit or branch against a spec |
+| doubt-driven-development | 6 | WEB, CODE | if the user wants every non-trivial decision challenged in a fresh context |
+| code-simplification | 6 | WEB, 3D, CODE | if working code is harder to read than it should be |
+| improve-codebase-architecture | 6 | CODE, WEB | manual only — `/auto-kit:improve-codebase-architecture` |
+| documentation-and-adrs | docs | WEB, 3D, CODE | if decisions or docs must be recorded, or docs drifted from the code |
+| deprecation-and-migration | any | WEB, CODE | if an old system, API or feature is removed or migrated |
+| git-workflow-and-versioning | any | WEB, CODE | if the project already uses git (see Rules) |
+| ci-cd-and-automation | any | WEB, CODE | if a build or deploy pipeline is set up |
+| shipping-and-launch | end | WEB, CODE | if the project goes to production |
+| pr | end | WEB, CODE | if a pull request body is written |
+| triage | any | CODE | manual only — `/auto-kit:triage` (issue and external PR backlog) |
+| retro | end | WEB, CODE | manual only — `/auto-kit:retro` |
+| handoff | any | WEB, 3D, VIDEO, CODE | manual only — `/auto-kit:handoff` (conversation → handoff document for another agent) |
+| to-questionnaire | any | WEB, 3D, VIDEO, CODE | manual only — `/auto-kit:to-questionnaire` |
+| teach | any | WEB, 3D, VIDEO, CODE | manual only — `/auto-kit:teach` |
+| wait-what | any | WEB, 3D, VIDEO, CODE | manual only — `/auto-kit:wait-what` (re-explain the last message) |
+| tdd (Matt Pocock), diagnosing-bugs (Matt Pocock), test-driven-development (Addy Osmani), debugging-and-error-recovery (Addy Osmani) | — | — | not in the kit: superpowers' `test-driven-development` and `systematic-debugging` cover them |
+| marketing: product-marketing | 0 | WEB, VIDEO | if any marketing skill below is used — creates `.agents/product-marketing.md` first, the shared context the others read |
+| marketing: page copy and conversion — copywriting, copy-editing, cro, signup, popups, onboarding, paywalls, pricing, offers, site-architecture, competitors, lead-magnets, free-tools | 3 | WEB | if the page exists to convert (landing, pricing, signup, comparison pages); copy still goes through `humanizer`; layout stays inside DESIGN.md |
+| marketing: SEO — seo-audit, ai-seo, schema, programmatic-seo, link-building | 5, 6 | WEB | if the site should rank or be cited by AI answers |
+| marketing: measurement — analytics, conversion-tracking, ab-testing, attribution | 6 | WEB | if tracking or tests are requested |
+| marketing: content and social — social, content-strategy, video, image, ad-creative, ads | 8 | VIDEO, WEB | if the work is TikTok/Reel/social content, ads or marketing images (a video still goes through `video-pipeline`) |
+| marketing: strategy and growth — marketing-plan, marketing-ideas, marketing-loops, marketing-council, marketing-psychology, launch, customer-research, competitor-profiling, reverse-engineer-marketing, directory-submissions, public-relations, co-marketing, influencer-marketing, community-marketing, events, referrals, churn-prevention | any | WEB, VIDEO, CODE | if the user asks for a marketing plan, launch or growth help |
+| marketing: sales and outbound — cold-email, prospecting, emails, sms, revops, sales-enablement, aso | any | WEB, CODE | if the user asks for outbound, email/SMS flows, sales material or app-store optimization |
 
 <!-- Maintained by the weekly automated task. Every new skill gets a row here (phase, bundles, mode) and is wired into that phase's text. A skill that imposes its own look (themes, brand styles, signature aesthetics) gets mode "choose"; quality, test and process skills get "always" or "if". -->
 
