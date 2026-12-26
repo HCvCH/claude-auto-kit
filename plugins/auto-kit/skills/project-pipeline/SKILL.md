@@ -116,6 +116,7 @@ If a reference image exists in the project, use `/img2threejs` to rebuild it as 
 
 - Format and skill choice first → load `video-pipeline`: it picks the format (explainer, 3D explainer, data, map, breakdown, cartoon, story series, edits) and the skills for it, then hands back here.
 - Cutting, reframing, captions, audio mix and compression → `ffmpeg-media`.
+- Generated images, voice-over, cutting spoken footage or painted cartoons with the tools on the user's PC (ComfyUI, VoiceStudio, video-use, Claude Animation Base), or a ready prompt when they aren't reachable → `local-media-tools`.
 - Prompts for AI video generators instead of code-rendered video → `ai-video-prompts`.
 - Social, ad or marketing content around the video (hooks, captions, posting plan) → the marketing content and social skills (`social`, `video`, `ad-creative`).
 - Sound effects — sourcing (local folder, earshot/real-sfx if installed, Openverse), choosing and placing on exact frames → `sound-effects`.
@@ -199,6 +200,7 @@ One row per skill. "Bundles" = project types the skill is relevant for. "Mode": 
 | remotion-motion-graphics | 8 | VIDEO | if the video is built in Remotion |
 | motion-easing | 4, 8 | WEB, 3D, VIDEO | always |
 | motion graphics skill (Miftahul) | 8 | VIDEO | always |
+| local-media-tools | 3, 8 | WEB, 3D, VIDEO | if the project needs generated images, a voice-over, a cut of spoken footage or a painted cartoon |
 | Remotion best practices | 8 | VIDEO | if the video is rendered with Remotion |
 | karpathy-guidelines | 3 | WEB, 3D, CODE | always (think first, keep it simple, change only what was asked, define a check) |
 | grilling | 0 | WEB, 3D, VIDEO, CODE | if the user wants a plan or idea stress-tested (otherwise brainstorming is enough) |

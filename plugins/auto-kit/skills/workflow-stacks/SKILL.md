@@ -15,9 +15,10 @@ Always prefer the free option. Name the cost of every paid part before suggestin
 | Animation | Remotion, HyperFrames | free | — |
 | "Watch" footage, edit | video-use (browser-use) | free (uses ElevenLabs for transcripts) | Whisper local transcripts |
 | "Hear" audio | Whisper | free | — |
-| Edit by JSON | Editly | free | ffmpeg (`ffmpeg-media`) |
+| Voice-over | ElevenLabs | free tier, then paid | VoiceStudio locally (`local-media-tools`) |
+| Edit by JSON | Editly (last stable release 2022, install trouble on current Node.js) | free | ffmpeg (`ffmpeg-media`) or Remotion |
 | Captions on phone | IG Edits app | free | Whisper + burned-in captions |
-| B-roll / footage | Higgsfield | paid | ComfyUI + Flux schnell locally, Pexels/Pixabay free stock |
+| B-roll / footage | Higgsfield | paid | ComfyUI + Z-Image Turbo locally (`local-media-tools`), Pexels/Pixabay free stock |
 | Research transcripts | Apify | free credits | yt-dlp + Whisper |
 | Download references | yt-dlp | free | — |
 | Landing pages | Claude Design / `project-pipeline` | free | — |
