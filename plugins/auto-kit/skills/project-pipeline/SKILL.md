@@ -124,7 +124,7 @@ BLENDER, or any 3D scene that should look finished → load `blender-3d` and bui
 - Prompts for AI video generators instead of code-rendered video → `ai-video-prompts`.
 - Social, ad or marketing content around the video (hooks, captions, posting plan) → the marketing content and social skills (`social`, `video`, `ad-creative`).
 - Sound effects — sourcing (local folder, earshot/real-sfx if installed, Openverse), choosing and placing on exact frames → `sound-effects`.
-- The video's visual style (glass, pixel, paper-cut, CGI, isometric, physics, HUD and more, each with its render tech) → pick from `motion-styles` when offering the style directions.
+- The video's visual style (glass, pixel, paper-cut, CGI, isometric, physics, HUD and more, each with its render tech) → pick from `motion-styles` when offering the style directions. What happens in a single scene, a hook or a loop → its `references/shot-recipes.md`.
 - Remotion build quality (eased springs, staggered entrances, grade/grain/vignette stack, render-and-look loop) → `remotion-motion-graphics`; curves, springs and timing for every move → `motion-easing`.
 - Direction for every video — script, storyboard, timing, sound design → the motion graphics skill (Miftahul).
 - Rendering in Remotion (default for data-driven or template videos: charts, bar races, swappable JSON data) → Remotion best practices skill.
@@ -135,7 +135,7 @@ The final deliverable is ONE finished file (animation + burned-in captions + voi
 
 ### 8a — Video design rules (always, before writing any scene code)
 
-The web craft skills are not in the VIDEO bundle, but their anti-slop rules are. Load `design-taste-frontend` and apply its sections 4.2 (color), 4.4 (shape) and 9.A–9.G (AI tells) to every frame. A video is watched, not paused and read like an infographic. On top of that:
+The web craft skills are not in the VIDEO bundle, but their anti-slop rules are. Load `design-taste-frontend` and apply its sections 4.2 (color), 4.4 (shape) and 9.A–9.G (AI tells) to every frame. A video is watched, not paused and read like an infographic. On top of that (a shot recipe the user picked may break the one rule it can't work without, see `motion-styles`):
 
 - **Captions are the text layer.** Besides captions, at most ONE other text element on screen at a time (a single keyword, max 3 words). No sub-lines under headlines, no step/progress bars, no "STEP 1 ·" chips, no label on every object, no text on moving elements (max one short token, e.g. "IP").
 - **One focal point per scene.** If two unrelated things compete for attention, cut one.
