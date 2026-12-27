@@ -1,6 +1,6 @@
 ---
 name: claude-md-audit
-description: Audit and slim down CLAUDE.md files (global and project) when Claude ignores rules, answers slowly, contradicts itself or burns tokens on stale context. Use when the user asks to clean up, review or shorten their CLAUDE.md, or after a model upgrade.
+description: Audit and slim down CLAUDE.md files (global and project) and consolidate Claude Code's auto memory (MEMORY.md and its topic files) when Claude ignores rules, answers slowly, contradicts itself, "gets dumber over time" or burns tokens on stale context. Use when the user asks to clean up, review or shorten their CLAUDE.md or memory, or after a model upgrade.
 disable-model-invocation: true
 ---
 
@@ -50,6 +50,19 @@ Show a table: line or section, bucket, reason, proposed action. Then the token c
 
 Start a fresh session mentally against the new file: would each removed rule have changed an answer? If yes, restore it.
 
+## 6. Auto memory — consolidate what Claude wrote itself
+
+CLAUDE.md is what the user writes. Auto memory is what Claude writes on its own between sessions: `~/.claude/projects/<project>/memory/MEMORY.md` (an index that loads into every session) plus topic files next to it. It grows with every session and keeps facts that were later corrected, finished tasks and renamed paths. That is the usual reason Claude seems to "get dumber" in a long-running project.
+
+First check the built-in way: run `/memory` and look for the `Auto-dream` line. If it exists, switch it on; Claude Code then consolidates memory in the background between sessions. `/dream` (or "consolidate my memory files") starts one pass by hand. If neither exists yet, do the pass below yourself.
+
+1. **Survey** — list every memory file with its size and last change. Read the MEMORY.md index.
+2. **Check against reality** — for each fact, verify it still holds: does the path, command, branch, flag or decision still exist? Look in the code, not in other memory files.
+3. **Consolidate** — merge entries that say the same thing; where two contradict, keep the newer one only if the code confirms it, otherwise ask; turn relative dates ("yesterday", "last week") into absolute ones; drop finished one-off tasks.
+4. **Prune the index** — one short line per topic file in MEMORY.md, no pointers to deleted files, no content that belongs in a topic file. Keep it well under the length that still loads in full (aim for under 200 lines).
+
+Same rules as above: show every change as a list (merge / fix / delete, with the reason) and write only after the user agrees. Never touch CLAUDE.md or code in this step. Run it after about a month of active sessions in a project, after a big refactor or rename, or when MEMORY.md has grown past roughly 50 entries.
+
 ---
-Written in own words from a public "clean up your CLAUDE.md" audit-prompt idea; no third-party text copied.
+Written in own words from a public "clean up your CLAUDE.md" audit-prompt idea and the publicly described Claude Code auto-memory consolidation ("dream") steps; no third-party text copied.
 License: CC-BY-NC-SA-4.0 — © HCvCH, https://github.com/HCvCH/claude-auto-kit (see NOTICE.md)
