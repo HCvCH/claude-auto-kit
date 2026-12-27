@@ -51,7 +51,7 @@ Explainers, stories, rankings and faceless shorts get a voice-over unless the us
 
 ## 2. Pick the look
 
-Offer three concrete style directions for the chosen format, as in Phase 1 of `project-pipeline` (named style, palette with hex values, type, motion feel). One of them must fit the format's "Look" column above; take the directions from `motion-styles` (look, motion and render tech per style). Wait for the pick.
+Offer three concrete style directions for the chosen format, as in Phase 1 of `project-pipeline` (named style, palette with hex values, type, motion feel). One of them must fit the format's "Look" column above; take the directions from `motion-styles` (look, motion and render tech per style). For the storyboard, pick the hook and the key scenes from its 30 shot recipes. Wait for the pick.
 
 Rules for every look:
 - Apply the anti-slop rules of Phase 8a in `project-pipeline` to every frame.

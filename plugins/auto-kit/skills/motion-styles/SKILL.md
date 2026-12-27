@@ -1,6 +1,6 @@
 ---
 name: motion-styles
-description: Catalog of code-rendered motion graphic looks — glass mosaic, pixel explainer, paper-cut, CGI product, watercolour, retro terminal/HUD, Galton board and other physics, isometric worlds, 3D data charts, map routes, 3D teardowns, split-flap, git-commit graphs, holograms, synthwave, atom models and more — each with look rules, motion rules and the render tech that gets it right. Use when picking or executing the visual style of a Claude-made video, explainer or animated hero, so the result looks designed instead of default.
+description: Catalog of code-rendered motion graphic looks — glass mosaic, pixel explainer, paper-cut, CGI product, watercolour, retro terminal/HUD, Galton board and other physics, isometric worlds, 3D data charts, map routes, 3D teardowns, split-flap, git-commit graphs, holograms, synthwave, atom models and more — each with look rules, motion rules and the render tech that gets it right, plus 30 shot recipes (stat chart, globe arcs, before/after, iceberg, receipt, type slam, notification stack …) for single scenes, hooks and loops. Use when picking or executing the visual style of a Claude-made video, explainer or animated hero, so the result looks designed instead of default.
 ---
 
 # Motion Styles
@@ -45,6 +45,10 @@ Default Claude animation is flat shapes sliding in with ease-out. Pro results co
 | Physics: Galton board / dominoes | Clean objects, visible physics | Real simulation: balls bounce into a bell curve, dominoes fall in chains | matter.js (2D) or a 3D physics engine; record frames deterministically with a fixed seed |
 | Atom / science model | Glowing nucleus, orbit rings, particle trails | Electrons orbit, energy levels pulse, interactive hover in web version | Three.js with bloom; particles as instanced points |
 | Variety captions (9:16) | Big bold words, emoji, colour per speaker | Word-by-word pop synced to voice | Remotion captions; `ffmpeg-media` for burn-in |
+
+## Shot recipes
+
+A style is the look of the whole video, a recipe is what happens in one shot: one message, a build, a payoff, a hold. When a scene has to show a number, a way, a build-up, a comparison or a punchline, or the user wants a hook or a short loop, open `references/shot-recipes.md` and pick from its "Find a recipe" table. Draw the recipe in the style picked for the video; rule 1 above still holds.
 
 ## Cinematic 3D in code
 
