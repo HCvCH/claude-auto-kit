@@ -17,6 +17,7 @@ Check only the tools the job needs. Do it once, at the start, and say the result
 | Voice-over | VoiceStudio | `voicestudio status`; if the command is unknown, `curl http://localhost:3900/profiles` | ask the user to open VoiceStudio; else ElevenLabs connector (credits, ask first); else prompt mode |
 | Cut spoken footage | video-use | skill folder `~/.claude/skills/video-use` exists | `ffmpeg-media` + a local Whisper transcript |
 | Painted 2D cartoon | Claude Animation Base | folder `~/Projects/ClaudeAnimationBase` exists | Remotion (`remotion-motion-graphics`) |
+| 3D scene or 3D film | Blender + BlenderMCP | `get_addon_status` or `get_scene_info` answers | ask the user to open Blender and start the server (`N` sidebar); then follow `blender-3d` |
 | Diagram | Archify | skill `archify` is listed | `diagram-design` or SVG |
 | Cut-out (transparent PNG) | LocalBG | app installed; ask the user | ask the user for a cut-out, or design without one |
 
@@ -79,7 +80,7 @@ The script goes through `humanizer` before it is spoken. Write numbers and abbre
 
 ## 5. One GPU, one job at a time
 
-ComfyUI, VoiceStudio and DaVinci share the graphics memory. On 8 GB:
+ComfyUI, VoiceStudio, Blender and DaVinci share the graphics memory. On 8 GB:
 
 1. Script first (no GPU).
 2. All images in one batch, then comfy-mcp `free_memory`.

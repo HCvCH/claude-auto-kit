@@ -39,6 +39,7 @@ Default Claude animation is flat shapes sliding in with ease-out. Pro results co
 | Retro terminal / HUD | Dark ground, phosphor green or cyan, scanlines, glow | Typing text, blinking cursor, scanning brackets lock on | Canvas/SVG with glow filter; monospace font |
 | Hologram | Cyan wireframe, scanlines, flicker, additive blending | Rotating wireframe, glitch flickers, data rings | Three.js wireframe + additive blending + bloom |
 | Synthwave / VHS | Neon grid floor, sunset gradient, chromatic aberration, VHS noise | Grid scrolls toward camera, logo chrome shine | Three.js or Canvas; noise overlay |
+| Cinematic 3D scene | Real light mood, haze, wet or worn surfaces, story props | One slow camera move, water, particles and leaves as secondary motion | Blender through `blender-3d`; Three.js with the same layers if it has to run in the browser |
 | Bauhaus geometric | Primary colours, circles/squares/triangles, grid | Shapes slide and rotate on beats | SVG, timing from a beat list |
 | Liquid motion | Blobby metaballs, glossy highlights | Drops merge and split, wobble | Canvas metaballs or SVG goo filter |
 | Physics: Galton board / dominoes | Clean objects, visible physics | Real simulation: balls bounce into a bell curve, dominoes fall in chains | matter.js (2D) or a 3D physics engine; record frames deterministically with a fixed seed |
@@ -47,7 +48,7 @@ Default Claude animation is flat shapes sliding in with ease-out. Pro results co
 
 ## Cinematic 3D in code
 
-For any 3D look (CGI product, teardown, isometric, 3D chart, hologram, atom) plan these per shot before writing code — they are what separates a real 3D film from a spinning model:
+For any 3D look (CGI product, teardown, isometric, 3D chart, hologram, atom) plan these per shot before writing code — they are what separates a real 3D film from a spinning model. For a whole scene (landscape, street, room) build it in the layer order of `blender-3d`; its `references/techniques.md` names every technique with a Three.js counterpart and start values:
 
 - **Camera:** one deliberate move per shot (dolly in, orbit, crane up, truck along) on an ease-in-out path; a real focal length (35–50 mm feel for scenes, 85 mm for product close-ups); shallow depth of field on the subject for close shots.
 - **Light:** key, fill and rim light (or an HDRI plus one rim); warm key against cool fill for depth; light sweeps or a moving shadow to show form; bloom only on things that should glow.
