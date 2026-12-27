@@ -1,11 +1,11 @@
 ---
 name: project-pipeline
-description: Step-by-step build pipeline for any new project. Use at the start of every new project, when the user says "new project", "start project", "/project-pipeline", or asks to build a website, landing page, dashboard, web app, game page, 3D scene, motion video, script, bot or tool from scratch. Classifies the project as WEB, 3D, VIDEO and/or CODE, always runs the quality, test and process skills for that type, and offers the look-defining design skills as distinct style directions for the user to pick — so no single skill makes every project look the same. Orchestrates superpowers, ui-ux-pro-max, diagram-design, design-taste-frontend, impeccable, hallmark, DESIGN.md, GSAP, Emil Kowalski's motion skills, apple-design, playwright-cli, break-ui, web-design-guidelines, web-security-checklist, humanizer, img2threejs, the motion graphics skill and Remotion. Also routes to engineering process skills (Matt Pocock, Addy Osmani, karpathy-guidelines) and marketing skills when the project calls for them.
+description: Step-by-step build pipeline for any new project. Use at the start of every new project, when the user says "new project", "start project", "/project-pipeline", or asks to build a website, landing page, dashboard, web app, game page, 3D scene, Blender render, 3D animation, motion video, script, bot or tool from scratch. Classifies the project as WEB, 3D, BLENDER, VIDEO and/or CODE, always runs the quality, test and process skills for that type, and offers the look-defining design skills as distinct style directions for the user to pick — so no single skill makes every project look the same. Orchestrates superpowers, ui-ux-pro-max, diagram-design, design-taste-frontend, impeccable, hallmark, DESIGN.md, GSAP, Emil Kowalski's motion skills, apple-design, playwright-cli, break-ui, web-design-guidelines, web-security-checklist, humanizer, img2threejs, blender-3d, the motion graphics skill and Remotion. Also routes to engineering process skills (Matt Pocock, Addy Osmani, karpathy-guidelines) and marketing skills when the project calls for them.
 ---
 
 # Project Pipeline
 
-You run new projects through fixed phases. The project type decides which skills are relevant (see "Skill bundles" below). Skills from bundles that don't match are not used: a website gets web skills, but no 3D model and no video.
+You run new projects through fixed phases. The project type decides which skills are relevant (see "Skill bundles" below). Skills from bundles that don't match are not used: a website gets web skills, but no 3D model and no video; a Blender film gets no web tests.
 
 Inside a matching bundle there are three modes:
 
@@ -21,6 +21,7 @@ Read the user's request and any existing files. Classify the project as one or m
 
 - **WEB** — website, landing page, dashboard, web app, browser game UI, any page with a UI
 - **3D** — needs a 3D object or scene in the browser (always also WEB)
+- **BLENDER** — 3D still, render or animation made in Blender (a film is also VIDEO; a model or scene exported for a web page is also WEB + 3D)
 - **VIDEO** — motion graphic, TikTok/Reel, animated explainer, data video
 - **CODE** — script, CLI, bot, backend/API without own UI, game logic outside the browser (e.g. Roblox/Luau)
 
@@ -53,7 +54,7 @@ Build the "Always" and "If" lines by going through the "Skill bundles" table row
 
 If the user said not to ask, or is clearly away, pick the direction that fits the brief best, state it at the top, and continue.
 
-## Phase 1 — Style (WEB, VIDEO)
+## Phase 1 — Style (WEB, BLENDER, VIDEO)
 
 Propose **three style directions** in the Phase 0 plan. They must differ in all of: named style (e.g. neo-brutalism, swiss, editorial, glassmorphism, bento grid, synthwave, claymorphism, wabi-sabi, Y2K, cyberpunk), page structure, font pairing, palette and motion level. Rules for variety:
 
@@ -63,6 +64,7 @@ Propose **three style directions** in the Phase 0 plan. They must differ in all 
 - Never default to purple gradients or centered-hero + three-card grids.
 - For style names, font pairings and libraries, use `design-references` as the shelf to pick from; posters, ads and social graphics also follow its section 4 rules.
 - VIDEO: each direction names a real reference family (e.g. Kurzgesagt-style flat illustration, Apple keynote, Stripe illustration, Swiss poster, risograph print). The "dark tech" default (dark navy + grid + mono labels + neon glow) is not allowed as an option unless the user asks for it.
+- BLENDER: the directions differ in look (photoreal, stylised, low-poly, clay), time of day, colour contrast and camera. The picked one goes into the scene sheet of `blender-3d`.
 
 Each option names which "choose" skills it would use. After the user picks, define for the chosen direction: one font pairing, background color, one accent color, corner radius, shadow style, motion level. The look skills of the unpicked options are not applied. They may still be used as reviewers for objective problems (spacing, contrast, hierarchy), never to push their own aesthetic.
 
@@ -108,9 +110,11 @@ WEB: Run impeccable's audit/polish pass and `hallmark audit` (its anti-pattern c
 
 WEB and CODE: get a structured review with superpowers `requesting-code-review` and fix what it finds. Then report a short before/after list. Optional on top, only if the table condition holds: `code-review-and-quality`, `code-review` (review since a commit against a spec), `doubt-driven-development`, `code-simplification`, `documentation-and-adrs`, and for the end `shipping-and-launch`, `ci-cd-and-automation`, `git-workflow-and-versioning` (only if the project uses git), `pr`. Manual: `retro`, `handoff`, `triage`.
 
-## Phase 7 — 3D asset (3D)
+## Phase 7 — 3D asset or scene (3D, BLENDER)
 
-If a reference image exists in the project, use `/img2threejs` to rebuild it as a procedural Three.js model. Works well for hard-surface objects, poorly for faces and characters — say so if the image is organic. Embed it with orbit controls and soft lighting, then run Phase 5 on the page. Without a reference image, or when a designed scene is wanted instead of a procedural one, build it in Spline and embed it (see `design-references`).
+BLENDER, or any 3D scene that should look finished → load `blender-3d` and build layer by layer with its gates. It covers form, scatter, materials, light, water, fog, particles, glow, motion and finish, for Blender and as a checklist for Three.js. A film goes on to Phase 8 for sound, captions and the final file; a pure still ends here.
+
+3D for a web page: if a reference image exists in the project, use `/img2threejs` to rebuild it as a procedural Three.js model. Works well for hard-surface objects, poorly for faces and characters — say so if the image is organic. Embed it with orbit controls and soft lighting, then run Phase 5 on the page. Without a reference image, or when a designed scene is wanted instead of a procedural one, build it in Spline and embed it (see `design-references`).
 
 ## Phase 8 — Video (VIDEO)
 
@@ -150,8 +154,8 @@ One row per skill. "Bundles" = project types the skill is relevant for. "Mode": 
 
 | Skill | Phase | Bundles | Mode |
 |---|---|---|---|
-| brainstorming (superpowers) | 0 | WEB, 3D, VIDEO, CODE | always, except a single static page or small script with a complete brief |
-| writing-plans + executing-plans (superpowers) | 0 → 3 | WEB, 3D, VIDEO, CODE | if the build has several steps or views |
+| brainstorming (superpowers) | 0 | WEB, 3D, BLENDER, VIDEO, CODE | always, except a single static page or small script with a complete brief |
+| writing-plans + executing-plans (superpowers) | 0 → 3 | WEB, 3D, VIDEO, CODE | if the build has several steps or views (BLENDER uses the layers of `blender-3d` as its plan) |
 | ui-ux-pro-max | 1 | WEB, 3D, VIDEO | always (source for the style directions) |
 | design-references — style catalog, font pairings | 1 | WEB, 3D, VIDEO | choose |
 | design-references — libraries, poster/ad rules | 1, 4, 7 | WEB, 3D, VIDEO | always as reference; poster/ad rules always for static graphics |
@@ -166,7 +170,7 @@ One row per skill. "Bundles" = project types the skill is relevant for. "Mode": 
 | pick-ui-library | 3 | WEB, 3D | if a library choice comes up — tell the user (manual only) |
 | shadcn MCP (hint only) | 3 | WEB | if the project uses shadcn/ui — tell the user the setup command, never run it |
 | test-driven-development (superpowers) | 3 | WEB, 3D, CODE | if there is app logic |
-| systematic-debugging (superpowers) | any | WEB, 3D, VIDEO, CODE | if a bug occurs |
+| systematic-debugging (superpowers) | any | WEB, 3D, BLENDER, VIDEO, CODE | if a bug occurs |
 | diagram-design | 3 / docs | WEB, 3D, CODE | if more than one component, or a diagram is wanted on the page or in the README |
 | humanizer | 3, 8, docs | WEB, 3D, VIDEO, CODE | always when text gets published |
 | GSAP | 4 | WEB, 3D | if motion level "rich" or anything beyond CSS transitions |
@@ -183,7 +187,7 @@ One row per skill. "Bundles" = project types the skill is relevant for. "Mode": 
 | review-animations | 6 | WEB, 3D | tell the user to run `/auto-kit:review-animations` (manual only) |
 | improve-animations | 6 | WEB, 3D | if it's an existing project with a lot of motion code |
 | requesting-code-review (superpowers) | 6 | WEB, 3D, CODE | always |
-| verification-before-completion (superpowers) | end | WEB, 3D, VIDEO, CODE | always |
+| verification-before-completion (superpowers) | end | WEB, 3D, BLENDER, VIDEO, CODE | always |
 | i-have-adhd | any | WEB, 3D, VIDEO, CODE | manual only — the user turns it on with `/auto-kit:i-have-adhd` for action-first, numbered output |
 | maps-to-website | 0 | WEB | if the brief is a Maps link or a local business |
 | image-to-code | 3 | WEB, 3D | if reference images exist or a visual-first build is wanted |
@@ -192,13 +196,14 @@ One row per skill. "Bundles" = project types the skill is relevant for. "Mode": 
 | find-skills | any | WEB, 3D, VIDEO, CODE | if a needed capability is not covered by any installed skill — present options with source and install count, install only after the user says yes |
 | claude-md-audit | any | WEB, 3D, VIDEO, CODE | manual only — `/auto-kit:claude-md-audit` when Claude ignores rules or after a model upgrade |
 | img2threejs | 7 | 3D | if a reference image exists |
+| blender-3d | 7 | BLENDER; 3D; VIDEO with a 3D look | always for BLENDER; for 3D and VIDEO if a whole scene is built (its techniques and gates also apply in Three.js) |
 | video-pipeline | 8 | VIDEO | always (format and skill router, runs before the storyboard) |
 | ffmpeg-media | 8 | VIDEO | if footage or audio has to be cut, converted, captioned or mixed |
 | ai-video-prompts | 8 | VIDEO | if the video is made with an AI video generator instead of code |
 | sound-effects | 8 | VIDEO | if the video gets sound effects |
 | motion-styles | 8 | VIDEO | choose |
 | remotion-motion-graphics | 8 | VIDEO | if the video is built in Remotion |
-| motion-easing | 4, 8 | WEB, 3D, VIDEO | always |
+| motion-easing | 4, 7, 8 | WEB, 3D, BLENDER, VIDEO | always (BLENDER: only films) |
 | motion graphics skill (Miftahul) | 8 | VIDEO | always |
 | local-media-tools | 3, 8 | WEB, 3D, VIDEO | if the project needs generated images, a voice-over, a cut of spoken footage or a painted cartoon |
 | Remotion best practices | 8 | VIDEO | if the video is rendered with Remotion |

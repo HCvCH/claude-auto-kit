@@ -15,6 +15,7 @@ My own Claude Code skill kit. I save reels and posts about Claude skills to mymi
 | `project-pipeline` | Orchestrator: classifies a project, runs the matching skills, offers three style directions |
 | `video-pipeline` | Picks the video format and the skills to build it |
 | `local-media-tools` | Images, voice-over, footage cuts and painted cartoons with tools on your own PC, or a ready prompt if they aren't reachable |
+| `blender-3d` | 3D scenes and films in Blender, layer by layer with check renders and tested Python blocks; look checklist for Three.js |
 | `web-security-checklist` | Pre-launch security review for AI-built web apps |
 | `claude-md-audit` | Audits and slims down CLAUDE.md files (run it yourself) |
 | `design-references` | Style catalog, font pairings, libraries, poster and ad rules |
@@ -49,7 +50,7 @@ My own Claude Code skill kit. I save reels and posts about Claude skills to mymi
 | `break-ui` | Stress-test UI with worst-case data | [emilkowalski/skill](https://github.com/emilkowalski/skill) |
 | `pick-ui-library` | Picks a library for a frontend task (run it yourself) | [emilkowalski/skill](https://github.com/emilkowalski/skill) |
 
-`project-pipeline` also calls tools I installed separately: the plugins `superpowers`, `ui-ux-pro-max`, `diagram-design` and the skills `design-taste-frontend`, `impeccable`, `playwright-cli`, `img2threejs`, `remotion-best-practices` and a motion graphics skill. `local-media-tools` uses programs that run on your PC, each optional: ComfyUI with `comfy-mcp`, VoiceStudio, `video-use`, Claude Animation Base, Archify and LocalBG.
+`project-pipeline` also calls tools I installed separately: the plugins `superpowers`, `ui-ux-pro-max`, `diagram-design` and the skills `design-taste-frontend`, `impeccable`, `playwright-cli`, `img2threejs`, `remotion-best-practices` and a motion graphics skill. `local-media-tools` uses programs that run on your PC, each optional: Blender with BlenderMCP (used by `blender-3d`), ComfyUI with `comfy-mcp`, VoiceStudio, `video-use`, Claude Animation Base, Archify and LocalBG.
 
 ## License
 
