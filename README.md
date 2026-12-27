@@ -17,7 +17,7 @@ My own Claude Code skill kit. I save reels and posts about Claude skills to mymi
 | `local-media-tools` | Images, voice-over, footage cuts and painted cartoons with tools on your own PC, or a ready prompt if they aren't reachable |
 | `blender-3d` | 3D scenes and films in Blender, layer by layer with check renders and tested Python blocks; look checklist for Three.js |
 | `web-security-checklist` | Pre-launch security review for AI-built web apps |
-| `claude-md-audit` | Audits and slims down CLAUDE.md files (run it yourself) |
+| `claude-md-audit` | Audits and slims down CLAUDE.md files and consolidates Claude's auto memory (run it yourself) |
 | `design-references` | Style catalog, font pairings, libraries, poster and ad rules |
 | `image-to-code` | Builds sections from reference images |
 | `maps-to-website` | Local-business website from a Maps link |
